@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r requirements.txt
-      - name: Tests (cross-engine comparison runs: Spark and Postgres are available)
+      - name: Tests (the cross-engine comparison runs because Spark and Postgres are available)
         run: python -m unittest discover -s tests -v
       - name: Benchmark smoke at the tiny scale, all three engines, then compare
         run: |
