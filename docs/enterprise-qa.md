@@ -1,6 +1,6 @@
 # Questions a data team would ask
 
-**Which engine should we use?** This repository does not answer that. It shows how three engines behave on one schema in one small envelope: DuckDB was fastest at every scale where all three ran except one query at 100M; Spark in local mode pays a fixed overhead and gains nothing from an incremental update on plain Parquet; Postgres is slowest on the big join but is the only one that is a database you can also serve queries from. With real skew, a cluster, or a table format, the ranking can change.
+**Which engine should we use?** This repository does not answer that. It shows how three engines behave on one schema in one small envelope: At 1M and 10M, where all three ran, DuckDB was fastest on nearly every stage (Postgres matched or beat it only on the 1,000-customer history lookup, 0.01 s vs 0.02 s at 10M), and at 100M, where only DuckDB completed, Spark was faster on one query (Q3); Spark in local mode pays a fixed overhead and gains nothing from an incremental update on plain Parquet; Postgres is slowest on the big join but is the only one that is a database you can also serve queries from. With real skew, a cluster, or a table format, the ranking can change.
 
 **Is the incremental update worth it?** Measured: on DuckDB and Postgres yes (dimension 12x and 3.9x faster than rebuilding at 10M; 2.2x at 100M on DuckDB); on Spark with Parquet no (9.5 s vs 9.1 s), because replacing rows means rewriting the table.
 
