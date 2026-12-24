@@ -1,0 +1,125 @@
+{
+  "engine": "spark",
+  "scale": "M",
+  "threads": 2,
+  "memory_gb": 2,
+  "sizes": {
+    "sales": 10000000,
+    "customers": 1000000,
+    "products": 10000
+  },
+  "stages": {
+    "load_sources": {
+      "seconds": 12.088,
+      "peak_mb": 1048
+    },
+    "dim_full": {
+      "seconds": 12.601,
+      "peak_mb": 1411
+    },
+    "fct_full": {
+      "seconds": 14.594,
+      "peak_mb": 1610
+    },
+    "load_batch": {
+      "seconds": 1.03,
+      "peak_mb": 2524
+    },
+    "dim_incremental": {
+      "seconds": 9.46,
+      "peak_mb": 2498
+    },
+    "fct_incremental": {
+      "seconds": 15.98,
+      "peak_mb": 2551
+    },
+    "dim_rebuild_full": {
+      "seconds": 9.139,
+      "peak_mb": 1899
+    }
+  },
+  "digests": {
+    "dim_initial": [
+      2199757,
+      1121171301179,
+      1140285142987,
+      176331794,
+      1000001,
+      1285985115164849,
+      1099895419415
+    ],
+    "fct_initial": [
+      10000000,
+      1509577605563,
+      4966968375714,
+      68356,
+      4999995000405
+    ],
+    "dim_incremental": [
+      2209697,
+      1126364530344,
+      1145478372152,
+      177160530,
+      1000001,
+      1293074268184479,
+      1104858433107
+    ],
+    "dim_reference": [
+      2209697,
+      1126364530344,
+      1145478372152,
+      177160530,
+      1000001,
+      1293074268184479,
+      1104858433107
+    ],
+    "fct_after_batch": [
+      10100000,
+      1524649598521,
+      5016804388897,
+      68356,
+      5005021950495
+    ]
+  },
+  "invariants": {
+    "contiguous_validity": 0,
+    "one_current_per_customer": 0,
+    "sk_unique": 0,
+    "no_empty_interval": 0,
+    "fact_grain": 0,
+    "fact_count_matches_sales": 0,
+    "fact_points_to_valid_version": 0,
+    "unknown_only_when_before_first_version": 0
+  },
+  "queries": {
+    "q1_revenue_as_was": {
+      "cold_s": 9.173,
+      "warm_median_s": 10.758,
+      "rows": 35,
+      "digest": "76abd524d03fd6e8",
+      "digest_after_batch": "cd662fdc912baded"
+    },
+    "q2_as_was_vs_as_is": {
+      "cold_s": 12.314,
+      "warm_median_s": 12.278,
+      "rows": 30,
+      "digest": "9c46f48769d136e9",
+      "digest_after_batch": "d9e5d5462ddf7f5f"
+    },
+    "q3_top_customers": {
+      "cold_s": 8.722,
+      "warm_median_s": 6.981,
+      "rows": 100,
+      "digest": "11c8c1e14fa31ae3",
+      "digest_after_batch": "738091a8fc33955e"
+    },
+    "q4_history_lookup": {
+      "cold_s": 0.884,
+      "warm_median_s": 0.56,
+      "rows": 1000,
+      "digest": "26141cbfe3eccbd8",
+      "digest_after_batch": "a65608d26efd019d"
+    }
+  },
+  "incremental_equals_rebuild": true
+}

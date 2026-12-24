@@ -1,0 +1,4 @@
+duckdb==2.0.1
+pyspark==4.0.0
+psycopg[binary]==3.3.9
+psutil

@@ -1,0 +1,126 @@
+{
+  "engine": "postgres",
+  "scale": "M",
+  "threads": 2,
+  "memory_gb": 2,
+  "sizes": {
+    "sales": 10000000,
+    "customers": 1000000,
+    "products": 10000
+  },
+  "stages": {
+    "load_sources": {
+      "seconds": 43.487,
+      "peak_mb": 0
+    },
+    "dim_full": {
+      "seconds": 27.573,
+      "peak_mb": 0
+    },
+    "fct_full": {
+      "seconds": 133.913,
+      "peak_mb": 0
+    },
+    "load_batch": {
+      "seconds": 2.45,
+      "peak_mb": 0
+    },
+    "dim_incremental": {
+      "seconds": 8.404,
+      "peak_mb": 0
+    },
+    "fct_incremental": {
+      "seconds": 46.415,
+      "peak_mb": 0
+    },
+    "dim_rebuild_full": {
+      "seconds": 32.433,
+      "peak_mb": 0
+    }
+  },
+  "digests": {
+    "dim_initial": [
+      2199757,
+      1121171301179,
+      1140285142987,
+      176331794,
+      1000001,
+      1285985115164849,
+      1099895419415
+    ],
+    "fct_initial": [
+      10000000,
+      1509577605563,
+      4966968375714,
+      68356,
+      4999995000405
+    ],
+    "dim_incremental": [
+      2209697,
+      1126364530344,
+      1145478372152,
+      177160530,
+      1000001,
+      1293074268184479,
+      1104858433107
+    ],
+    "dim_reference": [
+      2209697,
+      1126364530344,
+      1145478372152,
+      177160530,
+      1000001,
+      1293074268184479,
+      1104858433107
+    ],
+    "fct_after_batch": [
+      10100000,
+      1524649598521,
+      5016804388897,
+      68356,
+      5005021950495
+    ]
+  },
+  "invariants": {
+    "contiguous_validity": 0,
+    "one_current_per_customer": 0,
+    "sk_unique": 0,
+    "no_empty_interval": 0,
+    "fact_grain": 0,
+    "fact_count_matches_sales": 0,
+    "fact_points_to_valid_version": 0,
+    "unknown_only_when_before_first_version": 0
+  },
+  "queries": {
+    "q1_revenue_as_was": {
+      "cold_s": 10.74,
+      "warm_median_s": 17.122,
+      "rows": 35,
+      "digest": "76abd524d03fd6e8",
+      "digest_after_batch": "cd662fdc912baded"
+    },
+    "q2_as_was_vs_as_is": {
+      "cold_s": 8.308,
+      "warm_median_s": 8.404,
+      "rows": 30,
+      "digest": "9c46f48769d136e9",
+      "digest_after_batch": "d9e5d5462ddf7f5f"
+    },
+    "q3_top_customers": {
+      "cold_s": 13.774,
+      "warm_median_s": 11.582,
+      "rows": 100,
+      "digest": "11c8c1e14fa31ae3",
+      "digest_after_batch": "738091a8fc33955e"
+    },
+    "q4_history_lookup": {
+      "cold_s": 0.028,
+      "warm_median_s": 0.009,
+      "rows": 1000,
+      "digest": "26141cbfe3eccbd8",
+      "digest_after_batch": "a65608d26efd019d"
+    }
+  },
+  "incremental_equals_rebuild": true,
+  "server_peak_mb": 2503
+}

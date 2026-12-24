@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: dimscale_dev
+          POSTGRES_DB: dim
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d dim" --health-interval 5s --health-timeout 5s --health-retries 10 --shm-size=1g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Tests (cross-engine comparison runs: Spark and Postgres are available)
+        run: python -m unittest discover -s tests -v
+      - name: Benchmark smoke at the tiny scale, all three engines, then compare
+        run: |
+          for e in duckdb spark postgres; do python -m dimscale bench $e tiny --data data --work work --out results/tiny-$e-2t.json; done
+          python -m dimscale compare results/tiny-*.json

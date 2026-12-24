@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+work/
+work_run.log
+matrix*.log
+spark-warehouse/
+metastore_db/
+derby.log
+artifacts/
